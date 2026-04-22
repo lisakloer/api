@@ -73,7 +73,6 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-// runHTTPServer will start the HTTP server
 func runHTTPServer(
 	ctx context.Context,
 	fakes Fakes,
@@ -201,7 +200,6 @@ func ConfigureGraph(
 		return nil, fmt.Errorf("init bleve: %w", err)
 	}
 
-	// Searchers searchers
 	application.AddSearch(searcher, watchers.AppWatcher)
 	job.AddSearch(searcher, watchers.JobWatcher)
 	bigquery.AddSearch(searcher, watchers.BqWatcher)
@@ -213,7 +211,6 @@ func ConfigureGraph(
 	valkey.AddSearch(searcher, watchers.ValkeyWatcher)
 	team.AddSearch(searcher, pool, notifier, log.WithField("subsystem", "team_search"))
 
-	// Re-index all to initialize the search index
 	if err := searcher.ReIndex(ctx); err != nil {
 		return nil, fmt.Errorf("reindex all: %w", err)
 	}
